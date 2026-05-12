@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MoveCar.Api/MoveCar.Api.csproj" />
+    <Project Path="src/MoveCar.AppHost/MoveCar.AppHost.csproj" />
+    <Project Path="src/MoveCar.ServiceDefaults/MoveCar.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/解决方案项/">
+    <File Path="README.md" />
+  </Folder>
+</Solution>

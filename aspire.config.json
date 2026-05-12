@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "src/MoveCar.AppHost/MoveCar.AppHost.csproj"
+  }
+}

@@ -1,0 +1,13 @@
+**/.dockerignore
+**/.git
+**/.gitignore
+**/bin/
+**/obj/
+**/node_modules/
+**/.vs/
+**/*.user
+**/*.suo
+src/MoveCar.AppHost/bin/
+src/MoveCar.AppHost/obj/
+src/MoveCar.ServiceDefaults/bin/
+src/MoveCar.ServiceDefaults/obj/

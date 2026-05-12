@@ -1,0 +1,34 @@
+services:
+  movecar-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "13000:3000"
+    environment:
+      - ConnectionStrings__redis=redis:6379
+      - EXTERNAL_URL=${EXTERNAL_URL:-}
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis-data:

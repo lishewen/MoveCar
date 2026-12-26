@@ -1,6 +1,6 @@
 # MoveCar - 多用户智能挪车通知系统
 
-基于 ASP.NET Core 10.0 + Aspire 构建的多用户智能挪车通知系统。扫码即可通知车主挪车，支持 PushPlus（微信）和 Bark（iOS）双通道推送，保护车主隐私。
+基于 ASP.NET Core 11.0 + Aspire 构建的多用户智能挪车通知系统。扫码即可通知车主挪车，支持 PushPlus（微信）和 Bark（iOS）双通道推送，保护车主隐私。
 
 ## 特性
 
@@ -17,10 +17,10 @@
 
 | 组件 | 技术 |
 |------|------|
-| 运行时 | .NET 10.0 (LTS) |
-| 框架 | ASP.NET Core 10.0 |
-| 编排 | Aspire 9.2 (AppHost + ServiceDefaults) |
-| 缓存 | Redis 7 (StackExchange.Redis + Aspire 集成) |
+| 运行时 | .NET 11.0 (STS) |
+| 框架 | ASP.NET Core 11.0 |
+| 编排 | Aspire 17.0 (AppHost + ServiceDefaults) |
+| 缓存 | Redis 8 (StackExchange.Redis + Aspire 集成) |
 | 可观测性 | OpenTelemetry (Traces + Metrics + Logs) |
 | 弹性 | HTTP Resilience (重试/熔断/超时) |
 | 服务发现 | Aspire Service Discovery |
@@ -77,7 +77,7 @@ MoveCar/
 
 ### 前置条件
 
-- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - Docker & Docker Compose（生产部署）
 - 容器运行时（开发时 Aspire 自动管理）
 

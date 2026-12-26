@@ -1,9 +1,9 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 WORKDIR /app
 EXPOSE 3000
 ENV ASPNETCORE_URLS=http://+:3000
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY ["Directory.Packages.props", "./"]
 COPY ["src/MoveCar.Api/MoveCar.Api.csproj", "src/MoveCar.Api/"]

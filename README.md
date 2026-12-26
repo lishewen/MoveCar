@@ -78,6 +78,7 @@ MoveCar/
 ### 前置条件
 
 - [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
+- Aspire CLI（无需手动安装：首次构建 AppHost 时，.NET SDK 自带的 dnx 会自动获取，约 400 MB，装在用户目录的 .aspire 下）
 - Docker & Docker Compose（生产部署）
 - 容器运行时（开发时 Aspire 自动管理）
 
@@ -206,13 +207,13 @@ PUSHPLUS_TOKEN_LISI=your_token
 
 开发时的入口项目，负责：
 - 自动拉起 Redis 容器
-- 启动 API 服务并注入 Redis 连接信息
+- 构建并启动 API 项目（按项目路径注册），并注入 Redis 连接信息
 - 提供 Aspire Dashboard（服务状态、日志、Traces、Metrics）
 
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 var redis = builder.AddRedis("redis");
-builder.AddProject<Projects.MoveCar_Api>("movecar-api")
+builder.AddDotnetProject("movecar-api", "../MoveCar.Api/MoveCar.Api.csproj")
        .WithReference(redis);
 builder.Build().Run();
 ```

@@ -2,7 +2,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");
 
-builder.AddProject<Projects.MoveCar_Api>("movecar-api")
+builder.AddDotnetProject("movecar-api", "../MoveCar.Api/MoveCar.Api.csproj")
        .WithReference(redis);
 
 builder.Build().Run();
